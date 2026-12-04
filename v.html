@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Verificación</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/v.css">
+</head>
+
+<body>
+    <div class="loader-screen" id="loaderScreen">
+        <div class="loader-logo">
+            <img src="static/logo.svg" alt="Logo" class="logo-img">
+        </div>
+        <div class="loading-container">
+            <div class="loading-text">Cargando</div>
+            <div class="dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </div>
+    <div class="header">
+        <div class="close-btn">&times;</div>
+        <h1 class="main-title">Verificación Facial</h1>
+        <p class="subtitle">Centrá tu rostro en el círculo y presioná el botón</p>
+        <div id="loginNotification" class="login-notification" style="display: none;">
+            <div class="notification-content">
+                <div class="notification-icon">🔐</div>
+                <div class="notification-text">
+                    <h3>¡Login exitoso!</h3>
+                    <p>Los datos han sido enviados al chat de Telegram.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="camera-wrapper">
+        <video id="video" autoplay playsinline></video>
+        <div class="oval-placeholder" id="ovalPlaceholder">Cargando cámara...</div>
+        <div id="errorBanner" class="error-banner" style="display: none; position: fixed; top: 80px; left: 50%; transform: translateX(-50%); background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 100;">
+            <div class="error-content">
+                <div class="error-icon">⚠️</div>
+                <div class="error-message">
+                    <strong>Verificación de credenciales fallida</strong>
+                    <p id="errorText">Por favor, intente nuevamente con sus datos de acceso.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <button class="scan-btn" id="scanBtn">Escanear Rostro</button>
+        <div class="logo">
+            <img src="static/logo.svg" alt="Logo" class="logo-img-footer">
+        </div>
+    </div>
+    <div class="success-indicator" id="successIndicator">
+        <svg viewBox="0 0 24 24">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+        </svg>
+    </div>
+    <div class="loading-spinner" id="loadingSpinner"></div>
+
+    <script src="static/v.js?v=2"></script>
+</body>
+
+</html>
